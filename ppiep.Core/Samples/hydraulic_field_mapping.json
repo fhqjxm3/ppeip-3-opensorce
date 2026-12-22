@@ -1,0 +1,12 @@
+{
+  "link_id": "관로",
+  "from": "시점",
+  "to": "종점",
+  "length": "연장",
+  "from_invert": "시점관저",
+  "to_invert": "종점관저",
+  "from_ground": "시점지반",
+  "to_ground": "종점지반",
+  "from_node_invert": "시점노드관저",
+  "to_node_invert": "종점노드관저"
+}

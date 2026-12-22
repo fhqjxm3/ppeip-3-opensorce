@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ppiep.Cad.ZWCAD</RootNamespace>
+    <Description>ZWCAD 2024–2026 어댑터 (.NET Framework 4.8)</Description>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ZwcadSdkInc>$(PpiepVendorDirectory)\zwcad2026-sdk\ZWCAD_2026_ZRXSDK\inc\</ZwcadSdkInc>
+    <ZwcadSdkAvailable Condition="Exists('$(ZwcadSdkInc)ZwManaged.dll') And Exists('$(ZwcadSdkInc)ZwDatabaseMgd.dll')">true</ZwcadSdkAvailable>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ZwcadSdkAvailable)' == 'true'">
+    <Reference Include="ZwManaged">
+      <HintPath>$(ZwcadSdkInc)ZwManaged.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ZwDatabaseMgd">
+      <HintPath>$(ZwcadSdkInc)ZwDatabaseMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ZdWindows">
+      <HintPath>$(ZwcadSdkInc)ZdWindows.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(ZwcadSdkAvailable)' != 'true'">
+    <PackageReference Include="ZWCAD.NetApi" Version="20.26.0" IncludeAssets="compile" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ppiep.Core/ppiep.Core.csproj" />
+    <ProjectReference Include="../ppiep.Gui/ppiep.Gui.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(PpiepVendorDirectory)/engines/ppap/*"
+          Link="Engines/ppap/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

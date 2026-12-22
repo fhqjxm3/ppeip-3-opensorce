@@ -1,0 +1,91 @@
+[TITLE]
+PPiep SWMM 5.2.4 Urban Drainage Standard Model
+
+[OPTIONS]
+FLOW_UNITS           CMS
+INFILTRATION         HORTON
+FLOW_ROUTING         DYNWAVE
+LINK_OFFSETS         DEPTH
+MIN_SLOPE            0
+START_DATE           07/01/2026
+START_TIME           00:00:00
+REPORT_START_DATE    07/01/2026
+REPORT_START_TIME    00:00:00
+END_DATE             07/01/2026
+END_TIME             02:00:00
+ROUTING_STEP         0:00:15
+REPORT_STEP          00:05:00
+WET_STEP             00:01:00
+
+[RAINGAGES]
+RG1              INTENSITY 00:05   1.0      TIMESERIES TS_RAIN
+
+[SUBCATCHMENTS]
+S1               RG1              J1               2.5      65       150      0.5      0
+
+[SUBAREAS]
+S1               0.015      0.10       1.5        5.0        25         OUTLET
+
+[INFILTRATION]
+S1               76.2       3.81       4.0        7          0
+
+[JUNCTIONS]
+J1               22.0       2.0        0          0          0
+J2               21.2       1.8        0          0          0
+
+[OUTFALLS]
+O1               20.2       FREE       NO
+
+[CONDUITS]
+C1               J1               J2               100.0      0.013      0          0          0          0
+C2               J2               O1               120.0      0.013      0          0          0          0
+
+[XSECTIONS]
+C1               CIRCULAR     0.40       0          0          0          1
+C2               CIRCULAR     0.45       0          0          0          1
+
+[INFLOWS]
+J1               FLOW             TS_BASE          FLOW             1.0        1.0        0.65
+
+[TIMESERIES]
+TS_RAIN          07/01/2026 00:00       12.0
+TS_RAIN          07/01/2026 00:05       12.0
+TS_RAIN          07/01/2026 00:10       12.0
+TS_RAIN          07/01/2026 00:15       30.0
+TS_RAIN          07/01/2026 00:20       30.0
+TS_RAIN          07/01/2026 00:25       30.0
+TS_RAIN          07/01/2026 00:30       30.0
+TS_RAIN          07/01/2026 00:35       30.0
+TS_RAIN          07/01/2026 00:40       8.0
+TS_RAIN          07/01/2026 00:45       8.0
+TS_RAIN          07/01/2026 00:50       8.0
+TS_RAIN          07/01/2026 00:55       0.0
+TS_RAIN          07/01/2026 01:00       0.0
+TS_RAIN          07/01/2026 01:05       0.0
+TS_RAIN          07/01/2026 01:10       0.0
+TS_RAIN          07/01/2026 01:15       0.0
+TS_RAIN          07/01/2026 01:20       0.0
+TS_RAIN          07/01/2026 01:25       0.0
+TS_RAIN          07/01/2026 01:30       0.0
+TS_RAIN          07/01/2026 01:35       0.0
+TS_RAIN          07/01/2026 01:40       0.0
+TS_RAIN          07/01/2026 01:45       0.0
+TS_RAIN          07/01/2026 01:50       0.0
+TS_RAIN          07/01/2026 01:55       0.0
+TS_RAIN          07/01/2026 02:00       0.0
+TS_RAIN          07/01/2026 02:05       0.0
+TS_RAIN          07/01/2026 02:10       0.0
+TS_RAIN          07/01/2026 02:15       0.0
+TS_RAIN          07/01/2026 02:20       0.0
+TS_BASE          07/01/2026 00:00       0.0
+TS_BASE          07/01/2026 02:00       0.0
+
+[COORDINATES]
+J1               100.0      200.0
+J2               200.0      200.0
+O1               320.0      200.0
+
+[REPORT]
+SUBCATCHMENTS ALL
+NODES ALL
+LINKS ALL

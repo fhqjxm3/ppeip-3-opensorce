@@ -1,0 +1,46 @@
+<Window x:Class="ppiep.Gui.LicenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="빠이프 — 라이선스 활성화"
+        Width="660" Height="500" MinWidth="560" MinHeight="440"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI, Malgun Gothic" FontSize="13" AutomationProperties.AutomationId="LicenseWindow" Background="{DynamicResource Host.Bg}">
+    <DockPanel Margin="12">
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <TextBlock Text="빠이프 (ppiep)" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="상하수도 관로 종단 설계 자동화 · 라이선스 활성화"
+                       Foreground="#555" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <Border DockPanel.Dock="Bottom" BorderBrush="#DDD" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,10,0,0">
+            <StackPanel>
+                <TextBlock x:Name="NoteText" TextWrapping="Wrap" Foreground="#666" FontSize="11"
+                           Text="유료 도구는 30일 체험판으로 먼저 사용할 수 있습니다(첫 사용 시 자동 시작). 라이선스 키는 구매 시 발급되며 이 컴퓨터에 로컬 저장됩니다 — 온라인 활성화 서버가 필요 없습니다(에어갭 호환)."/>
+                <TextBlock x:Name="ErrorText" TextWrapping="Wrap" Foreground="#C0392B" FontWeight="SemiBold" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <GroupBox DockPanel.Dock="Top" Header="라이선스 키" Padding="8" Margin="0,0,0,8">
+            <TextBox x:Name="KeyText" Height="110" AcceptsReturn="True" TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas, Malgun Gothic" FontSize="12"
+                     VerticalContentAlignment="Top" TabIndex="0" />
+        </GroupBox>
+
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button x:Name="ActivateButton" Padding="14,6" FontWeight="SemiBold" Click="Activate_Click" IsDefault="True" AutomationProperties.AutomationId="PrimaryButton"><AccessText Text="_활성화"/></Button>
+            <Button Content="닫기" Padding="14,6" Margin="8,0,0,0" Click="Close_Click" IsCancel="True" AutomationProperties.AutomationId="CancelButton" />
+        </StackPanel>
+
+        <GroupBox Header="활성화 상태" Padding="8">
+            <StackPanel>
+                <TextBlock x:Name="SumStatus" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <TextBlock x:Name="SumTrial" Margin="0,0,0,2"/>
+                <TextBlock x:Name="SumLicensee" Margin="0,0,0,2"/>
+                <TextBlock x:Name="SumKey" Margin="0,0,0,2"/>
+                <TextBlock x:Name="SumExpires" Margin="0,0,0,2"/>
+                <TextBlock x:Name="SumMachine" FontFamily="Consolas" FontSize="10.5" Foreground="#777"
+                           TextWrapping="Wrap" Margin="0,4,0,0"/>
+            </StackPanel>
+        </GroupBox>
+    </DockPanel>
+</Window>

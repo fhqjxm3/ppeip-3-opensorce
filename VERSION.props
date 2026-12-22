@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <PpiepReleaseVersion>3.0.87</PpiepReleaseVersion>
+    <PpiepNumericVersion>$(PpiepReleaseVersion).0</PpiepNumericVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net48;net8.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ppiep.Gui</RootNamespace>
+    <Description>빠이프(ppiep) 공유 WPF GUI (관망 종단 진단) — ZWCAD 어댑터 재사용</Description>
+    <ApplicationIcon>Resources\ppiep.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ppiep.Core/ppiep.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\*.png" LogicalName="ppiep.Gui.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

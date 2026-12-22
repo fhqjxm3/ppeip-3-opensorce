@@ -1,0 +1,75 @@
+{
+  "generated": "gen_feature_pages.py",
+  "assets": {
+    "dxf-kr": {
+      "file": "kr_pipe_standard.dxf",
+      "kind": "drawing",
+      "title": "상수도 관로 평면·종단 및 표제란",
+      "source": "PPIEP 관로 설계자료. 참고 기준: KCS 57 30 15 상수도 관로부설, 환경부 공공하수도 맨홀 표준도",
+      "license": "OWN (내부 설계자료; 공개 기준 참조)",
+      "note": "축척 1:500, D300~D600, 관로 구배, 맨홀 표기와 STA 0+000 체계를 포함합니다. DXF R2013·단위 m·관로 XDATA(관경·연장·구배)를 기록합니다.",
+      "bytes": 139349,
+      "sha256": "e109a0d03940752b2e4f4426c22f52c222058f94fa836c48a69b83a98299f5c4"
+    },
+    "dwg-drainage": {
+      "file": "usfs_c0001500_water_sewer.dwg",
+      "kind": "drawing",
+      "title": "USDA Forest Service C0001500 — 상수·하수 관로 표준도",
+      "source": "USDA Forest Service Engineering CAD Drawing Library (Water & Sanitation, R6 1986)",
+      "license": "PUBLIC_DOMAIN_US (17 U.S.C. §105)",
+      "note": "미국 연방정부 저작물(퍼블릭 도메인). 상업 배포·수정 가능, 출처 표기 의무 없음(표기는 예의).",
+      "bytes": 130259,
+      "sha256": "8cc61c9c7513a02c16a426102fa6103f6bff1086e4a1483138e1315fae3d4203"
+    },
+    "xlsx-iowa": {
+      "file": "iowa_storm_sewer_design.xlsx",
+      "kind": "workbook",
+      "title": "Iowa DNR 우수관거 설계표(공개 양식)",
+      "source": "Iowa Department of Natural Resources — Storm Sewer Design sheet (공개 배포 양식)",
+      "license": "PUBLIC_RECORD (공개 양식, 원 배포처 조건 확인 필요)",
+      "note": "빈 값으로 배포되는 양식이며 우수관거 설계의 제원·수리·용량 열 구성을 유지합니다.",
+      "bytes": 49948,
+      "sha256": "3dd79cc180999c511bcc3c181e53ac2338b116f5a39f90d5e4640a7a84903685"
+    },
+    "xlsx-hydraulic": {
+      "file": "hydraulic_network.xlsx",
+      "kind": "workbook",
+      "title": "상하수도 수리계산 입력·결과 시트",
+      "source": "PPIEP 상하수도 수리계산 항목과 입력·결과 열 구성",
+      "license": "OWN",
+      "note": "수리계산 항목과 입력·결과 열을 정리합니다. 수치 결과는 적용 사업의 설계 조건과 별도로 대조해야 합니다.",
+      "bytes": 5112,
+      "sha256": "c3cfc3dd61feab84a0ca7195e735f3e64157483176701374a25b52fcd7fad872"
+    },
+    "inp-net1": {
+      "file": "net1.inp",
+      "kind": "model",
+      "title": "EPANET Net1 — 미국 EPA 공개 관망",
+      "source": "OpenWaterAnalytics/EPANET example-networks/Net1.inp",
+      "license": "MIT (저장소) / EPA 공개 자료",
+      "note": "관망 구성은 절점 11개·관로 13개이며 EPANET 입력 형식을 따릅니다.",
+      "bytes": 6043,
+      "sha256": "7dc5446f381d1c788ac144860da79e443bff2d80bacf7ed3cc5669a41f92beeb"
+    },
+    "csv-ground": {
+      "file": "ground.csv",
+      "kind": "csv",
+      "title": "지반고 측점 CSV",
+      "source": "PPIEP 종단 검토용 측량 지반고 자료 구성",
+      "license": "OWN",
+      "note": "누가거리와 지반고 열을 사용해 관로 종단의 기존 지반선을 검토합니다.",
+      "bytes": 176,
+      "sha256": "5d0e43c5d6db86b460ab505496b640a7fac31dfb9422300d2c17bf71ccdb1a0e"
+    },
+    "json-mapping": {
+      "file": "hydraulic_field_mapping.json",
+      "kind": "json",
+      "title": "Excel 열·수리 항목 매핑 정의",
+      "source": "G-328 수리계산 입력 항목과 Excel 열 연결 정의",
+      "license": "OWN",
+      "note": "Excel 열 이름과 수리 항목 ID의 대응을 기록합니다.",
+      "bytes": 300,
+      "sha256": "dd08785d41143aa49b0e7a1bc06285a4cfe097f86db26aa80165074cef2e91f4"
+    }
+  }
+}

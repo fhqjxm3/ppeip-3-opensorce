@@ -1,0 +1,23 @@
+<Project>
+  <Import Project="VERSION.props" />
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <PpiepVendorDirectory>$(MSBuildThisFileDirectory)vendor</PpiepVendorDirectory>
+    <NeutralLanguage>ko</NeutralLanguage>
+    <Company>ppiep</Company>
+    <Product>빠이프 (ppiep) for CAD</Product>
+    <Version>$(PpiepNumericVersion)</Version>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>$(PpiepNumericVersion)</FileVersion>
+    <InformationalVersion>$(PpiepReleaseVersion)</InformationalVersion>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true' or '$(PPIEP_REPRO)' == 'true'">true</ContinuousIntegrationBuild>
+    <DebugType>portable</DebugType>
+    <PathMap Condition="'$(PPIEP_REPRO)' == 'true'">$(MSBuildProjectDirectory)=/_/$(MSBuildProjectName)</PathMap>
+  </PropertyGroup>
+</Project>

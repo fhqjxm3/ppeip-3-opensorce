@@ -1,0 +1,35 @@
+{
+  "source_sha256": "c3cfc3dd61feab84a0ca7195e735f3e64157483176701374a25b52fcd7fad872",
+  "steps": [
+    {
+      "link_id": "P",
+      "direction": "FORWARD"
+    },
+    {
+      "link_id": "Q",
+      "direction": "FORWARD"
+    }
+  ],
+  "distance_unit": "m",
+  "start_distance": "0",
+  "visits": [
+    {
+      "index": 0,
+      "node_id": "A",
+      "distance": "0",
+      "label": "No.0"
+    },
+    {
+      "index": 1,
+      "node_id": "B",
+      "distance": "80",
+      "label": "No.4"
+    },
+    {
+      "index": 2,
+      "node_id": "C",
+      "distance": "200",
+      "label": "No.10"
+    }
+  ]
+}

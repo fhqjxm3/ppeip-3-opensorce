@@ -1,0 +1,340 @@
+<Window x:Class="ppiep.Gui.NextPipeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="빠이프 · 후속 관로 찾기" Height="680" Width="1040" MinWidth="680" MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Host.Bg}" Foreground="{DynamicResource Host.Text}"
+        FontFamily="Segoe UI, Malgun Gothic" SnapsToDevicePixels="True"
+        AutomationProperties.AutomationId="NextPipeWindow">
+    <Window.Resources>
+        <ResourceDictionary>
+            <SolidColorBrush x:Key="Host.Bg" Color="#2D3238"/>
+            <SolidColorBrush x:Key="Host.Card" Color="#272C32"/>
+            <SolidColorBrush x:Key="Host.Border" Color="#4B525B"/>
+            <SolidColorBrush x:Key="Host.LineSoft" Color="#383E46"/>
+            <SolidColorBrush x:Key="Host.Text" Color="#E6E8EB"/>
+            <SolidColorBrush x:Key="Host.SubText" Color="#9AA2AE"/>
+            <SolidColorBrush x:Key="Host.Hover" Color="#323840"/>
+            <SolidColorBrush x:Key="Host.HeaderBar" Color="#232830"/>
+            <SolidColorBrush x:Key="Host.Accent" Color="#1B69A8"/>
+
+            <Style x:Key="ZwPrimaryButton" TargetType="Button">
+                <Setter Property="Height" Value="30"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" CornerRadius="2" BorderThickness="1" BorderBrush="#1668C4" Padding="10,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#1463BF" Offset="0"/>
+                                        <GradientStop Color="#1557AE" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="Background" Value="#1768C2"/></Trigger>
+                                <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Background" Value="#124F9B"/></Trigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.45"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ZwFlatButton" TargetType="Button">
+                <Setter Property="Height" Value="28"/>
+                <Setter Property="Background" Value="{DynamicResource Host.Bg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Host.Border}"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                                    CornerRadius="2" Padding="8,0">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True"/>
+                                        <Condition Property="Tag" Value="{x:Null}"/>
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Host.Hover}"/>
+                                </MultiTrigger>
+                                <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value="0.45"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ZwCloseButton" TargetType="Button" BasedOn="{StaticResource ZwFlatButton}">
+                <Setter Property="Height" Value="30"/>
+            </Style>
+
+            <Style x:Key="PropLabel" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="6,0,4,0"/>
+            </Style>
+
+            <Style x:Key="PropTextBox" TargetType="TextBox">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="FontFamily" Value="Consolas, JetBrains Mono"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="5,2"/>
+            </Style>
+
+            <Style x:Key="PropCombo" TargetType="ComboBox">
+                <Setter Property="Template" Value="{DynamicResource PpiepComboBoxTemplate}"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="6,2"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource Host.HeaderBar}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,0,0,1">
+            <DockPanel Margin="10,0">
+                <TextBlock DockPanel.Dock="Left" Text="후속 관로 찾기 (SWMM 관망 추적)" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock x:Name="InfoText" DockPanel.Dock="Right" Text="SWMM INP 선택 대기" Foreground="{DynamicResource Host.SubText}" FontSize="11.5" VerticalAlignment="Center" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="256"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{DynamicResource Host.Card}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="10,10,10,8">
+                            <TextBlock Text="1. SWMM INP 파일" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Host.Text}" Margin="0,0,0,5"/>
+                            <Button x:Name="BrowseInpButton" Style="{StaticResource ZwFlatButton}" Height="32" Content="SWMM INP 선택…" Click="BrowseInp_Click"/>
+                            <Border Margin="0,5,0,10" Background="{DynamicResource Host.Bg}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" CornerRadius="2">
+                                <TextBox x:Name="InpPath" Style="{StaticResource PropTextBox}" IsReadOnly="True" Height="24" FontFamily="Segoe UI, Malgun Gothic" FontSize="11" TabIndex="0"/>
+                            </Border>
+
+                            <TextBlock Text="2. 시작 관로 · 추적 방향" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Host.Text}" Margin="0,0,0,5"/>
+                            <Border Background="{DynamicResource Host.Bg}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" CornerRadius="2" Margin="0,0,0,6">
+                                <Grid MinHeight="26">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                        <TextBlock Style="{StaticResource PropLabel}" Text="관로 ID"/>
+                                    </Border>
+                                    <TextBox x:Name="LinkIdBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="P-101"
+                                             ToolTip="도면에서 관로를 선택하면 자동 입력됩니다. 없으면 직접 입력하세요." TabIndex="1"/>
+                                </Grid>
+                            </Border>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="5"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="BtnDirModel" Grid.Column="0" Style="{StaticResource ZwFlatButton}" Content="모델 방향" Click="OnSelectDirModel"/>
+                                <Button x:Name="BtnDirActual" Grid.Column="2" Style="{StaticResource ZwFlatButton}" Content="해석 실유량" Click="OnSelectDirActual"/>
+                            </Grid>
+
+                            <Expander x:Name="AdvancedExpander" Header="고급 설정 (홉·영유량·실유량 파일)" IsExpanded="False"
+                                      Background="{DynamicResource Host.Bg}" Foreground="{DynamicResource Host.SubText}"
+                                      BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" FontSize="11">
+                                <StackPanel Background="{DynamicResource Host.Card}">
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="25">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0"><TextBlock Style="{StaticResource PropLabel}" Text="방향 정책"/></Border>
+                                            <ComboBox x:Name="DirectionBox" Grid.Column="1" Style="{StaticResource PropCombo}" SelectedIndex="0" SelectionChanged="OnDirectionComboChanged" TabIndex="2">
+                                                <ComboBoxItem Content="모델 설계방향"/>
+                                                <ComboBoxItem Content="해석 실유량"/>
+                                            </ComboBox>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="25">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0"><TextBlock Style="{StaticResource PropLabel}" Text="영유량"/></Border>
+                                            <ComboBox x:Name="ZeroFlowBox" Grid.Column="1" Style="{StaticResource PropCombo}" SelectedIndex="0" TabIndex="3">
+                                                <ComboBoxItem Content="후속 없음 처리"/>
+                                                <ComboBoxItem Content="판정 보류"/>
+                                            </ComboBox>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="25">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="72"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0"><TextBlock Style="{StaticResource PropLabel}" Text="탐색 홉"/></Border>
+                                            <TextBox x:Name="HopLimitBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="1" HorizontalContentAlignment="Right"
+                                                     ToolTip="비우면 즉시 모드(1홉). 1 이상 입력 시 다단 탐색." TabIndex="4"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="25">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="28"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0"><TextBlock Style="{StaticResource PropLabel}" Text="유량 JSON"/></Border>
+                                            <TextBox x:Name="RunPath" Grid.Column="1" Style="{StaticResource PropTextBox}" IsReadOnly="True" TabIndex="5"/>
+                                            <Button Grid.Column="2" Style="{StaticResource ZwFlatButton}" Height="23" Content="…" Click="BrowseRun_Click" Padding="0"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border>
+                                        <Grid MinHeight="25">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition Width="*"/><ColumnDefinition Width="28"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0"><TextBlock Style="{StaticResource PropLabel}" Text="INP 기록"/></Border>
+                                            <TextBox x:Name="ReceiptPath" Grid.Column="1" Style="{StaticResource PropTextBox}" IsReadOnly="True" TabIndex="6"/>
+                                            <Button Grid.Column="2" Style="{StaticResource ZwFlatButton}" Height="23" Content="…" Click="BrowseReceipt_Click" Padding="0"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Expander>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="1" Background="{DynamicResource Host.Bg}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,1,0,0" Padding="8">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,5">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Button x:Name="HighlightButton" Grid.Column="0" Style="{StaticResource ZwFlatButton}" Content="도면 하이라이트" IsEnabled="False" Click="Highlight_Click"/>
+                                <Button Grid.Column="1" Style="{StaticResource ZwFlatButton}" Content="지우기" Click="Clear_Click" Margin="5,0,0,0"/>
+                            </Grid>
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Button Grid.Column="0" Style="{StaticResource ZwPrimaryButton}" Content="후속 관로 조회" Click="Run_Click" IsDefault="True" AutomationProperties.AutomationId="PrimaryButton"/>
+                                <Button Grid.Column="1" Style="{StaticResource ZwCloseButton}" Content="닫기" Click="Close_Click" Margin="6,0,0,0" IsCancel="True" AutomationProperties.AutomationId="CancelButton"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <DockPanel Grid.Column="1" Background="{DynamicResource Host.Card}">
+                <Border DockPanel.Dock="Top" Background="{DynamicResource Host.HeaderBar}" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1" Padding="10,5">
+                    <TextBlock x:Name="PreviewHintText" Text="1. SWMM INP 선택 → 2. 시작 관로 ID·방향 확인 → 3. [후속 관로 조회] 및 도면 임시 하이라이트 (기존 도면 유지)"
+                               Foreground="{DynamicResource Host.SubText}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Border>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="10,2,10,4">
+                    <WrapPanel x:Name="KpiPanel" Margin="0,2,0,2"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                        <TextBlock x:Name="StatusText" FontWeight="SemiBold" FontSize="11" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="BranchText" Foreground="{DynamicResource Host.SubText}" FontSize="11" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="VisitedText" Foreground="{DynamicResource Host.SubText}" FontSize="11" TextTrimming="CharacterEllipsis" MaxWidth="280"/>
+                    </StackPanel>
+                    <TextBlock x:Name="OthersText" Foreground="{DynamicResource Host.SubText}" FontSize="10.5" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <DockPanel>
+                    <Border x:Name="GuidePanel" Background="#212830" Padding="24" Visibility="Visible">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="420">
+                            <TextBlock Text="후속 관로 찾기 사용 방법" FontSize="15" FontWeight="SemiBold" Foreground="#E6E8EB" Margin="0,0,0,14"/>
+                            <Border Background="#272C32" BorderBrush="#3E4752" BorderThickness="1" CornerRadius="2" Padding="12,9" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="1. SWMM INP 파일과 시작 관로 ID를 지정하세요" FontSize="12" FontWeight="SemiBold" Foreground="#E6E8EB"/>
+                                    <TextBlock Text="도면에서 PIPETOOLS XData가 있는 관로를 선택하고 열면 관로 ID와 INP 경로가 자동 입력됩니다." FontSize="11" Foreground="#9AA2AE" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#272C32" BorderBrush="#3E4752" BorderThickness="1" CornerRadius="2" Padding="12,9" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="2. 추적 방향(모델 방향 / 해석 실유량)을 고르세요" FontSize="12" FontWeight="SemiBold" Foreground="#E6E8EB"/>
+                                    <TextBlock Text="분기 구간에서는 자동 생략 없이 모든 후속 후보를 표로 보여주며, 다단 탐색 홉은 고급 설정에서 조절합니다." FontSize="11" Foreground="#9AA2AE" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#272C32" BorderBrush="#3E4752" BorderThickness="1" CornerRadius="2" Padding="12,9">
+                                <StackPanel>
+                                    <TextBlock Text="3. 조회 결과 확인 후 [도면 하이라이트]로 위치를 찾으세요" FontSize="12" FontWeight="SemiBold" Foreground="#E6E8EB"/>
+                                    <TextBlock Text="임시 선택 하이라이트로 도면을 수정하지 않으며, 창을 닫으면 선택 상태가 안전하게 복구됩니다." FontSize="11" Foreground="#9AA2AE" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border x:Name="TablePreviewContainer" Background="#212830" Padding="14" Visibility="Collapsed">
+                        <Border x:Name="TablePreviewPaperBorder" Tag="PreserveLightPaper" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="2">
+                            <DataGrid x:Name="SuccessorsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                                      HeadersVisibility="Column" GridLinesVisibility="All" HorizontalGridLinesBrush="#CBD5E1" VerticalGridLinesBrush="#CBD5E1"
+                                      Background="#FFFFFF" RowBackground="#FFFFFF" AlternatingRowBackground="#F8FAFC" AlternationCount="2"
+                                      Foreground="#111827" BorderThickness="0" CanUserAddRows="False" FontSize="11.5">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#EFF3F8"/>
+                                        <Setter Property="Foreground" Value="#0F172A"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Padding" Value="8,6"/>
+                                        <Setter Property="BorderBrush" Value="#CBD5E1"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Background" Value="#FFFFFF"/>
+                                        <Setter Property="Foreground" Value="#111827"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="AlternationIndex" Value="1"><Setter Property="Background" Value="#F8FAFC"/></Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                                <DataGrid.CellStyle>
+                                    <Style TargetType="DataGridCell">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="#111827"/>
+                                        <Setter Property="Padding" Value="6,4"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                        <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGrid.CellStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="순서" Binding="{Binding Order}" Width="54"/>
+                                    <DataGridTextColumn Header="관로 ID" Binding="{Binding LinkId}" Width="120"/>
+                                    <DataGridTextColumn Header="경유 노드" Binding="{Binding ViaNode}" Width="120"/>
+                                    <DataGridTextColumn Header="구간" Binding="{Binding Section}" Width="96"/>
+                                    <DataGridTextColumn Header="원본 줄" Binding="{Binding SourceLine}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+                    </Border>
+                </DockPanel>
+            </DockPanel>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{DynamicResource Host.HeaderBar}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,1,0,0">
+            <Grid Margin="10,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="ErrorText" Grid.Column="0" Text="" Foreground="#F87171" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="NoteText" Grid.Column="1" Text="Enter 조회 · Esc 닫기" Foreground="{DynamicResource Host.SubText}" FontSize="11" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <RootNamespace>ppiep.Core</RootNamespace>
+    <Description>호스트 무관 순수 계산 엔진 (종단 보간·수리계산·진단·파일 생성)</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ppiep.Ppap\ppiep.Ppap.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="Portable.BouncyCastle" Version="1.9.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.1.1" />
+    <PackageReference Include="PdfPig" Version="0.1.16" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Samples\DocStamp\legacy_품셈.hwp" LogicalName="ppiep.Core.Samples.DocStamp.legacy_품셈.hwp" />
+    <EmbeddedResource Include="Samples\DocStamp\검토확인_도장.png" LogicalName="ppiep.Core.Samples.DocStamp.검토확인_도장.png" />
+    <EmbeddedResource Include="Samples\DocStamp\견적서_최종.xlsx" LogicalName="ppiep.Core.Samples.DocStamp.견적서_최종.xlsx" />
+    <EmbeddedResource Include="Samples\DocStamp\계약서_초안.docx" LogicalName="ppiep.Core.Samples.DocStamp.계약서_초안.docx" />
+    <EmbeddedResource Include="Samples\DocStamp\공문_발주요청.hwpx" LogicalName="ppiep.Core.Samples.DocStamp.공문_발주요청.hwpx" />
+    <EmbeddedResource Include="Samples\DocStamp\현장_시방서.pdf" LogicalName="ppiep.Core.Samples.DocStamp.현장_시방서.pdf" />
+    <EmbeddedResource Include="Samples\demo_bundle_stations_json" LogicalName="ppiep.Core.Samples.demo_bundle_stations_json" />
+    <EmbeddedResource Include="Samples\demo_sewer_profile_review.xlsx" LogicalName="ppiep.Core.Samples.demo_sewer_profile_review.xlsx" />
+    <EmbeddedResource Include="Samples\epanet22_sample.inp" LogicalName="ppiep.Core.Samples.epanet22_sample.inp" />
+    <EmbeddedResource Include="Samples\feature_pages.json" LogicalName="ppiep.Core.Samples.feature_pages.json" />
+    <EmbeddedResource Include="Samples\hydraulic_field_mapping.json" LogicalName="ppiep.Core.Samples.hydraulic_field_mapping.json" />
+    <EmbeddedResource Include="Samples\hydraulic_network.xlsx" LogicalName="ppiep.Core.Samples.hydraulic_network.xlsx" />
+    <EmbeddedResource Include="Samples\icon_manifest.json" LogicalName="ppiep.Core.Samples.icon_manifest.json" />
+    <EmbeddedResource Include="Samples\sample_manifest.json" LogicalName="ppiep.Core.Samples.sample_manifest.json" />
+    <EmbeddedResource Include="Samples\swmm52_urban_sample.inp" LogicalName="ppiep.Core.Samples.swmm52_urban_sample.inp" />
+  </ItemGroup>
+</Project>

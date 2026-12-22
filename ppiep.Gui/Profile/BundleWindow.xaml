@@ -1,0 +1,322 @@
+<Window x:Class="ppiep.Gui.BundleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="빠이프 · 종단 번들" Height="680" Width="1040" MinWidth="680" MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Host.Bg}" Foreground="{DynamicResource Host.Text}"
+        FontFamily="Segoe UI, Malgun Gothic" SnapsToDevicePixels="True"
+        AutomationProperties.AutomationId="BundleWindow">
+    <Window.Resources>
+        <ResourceDictionary>
+            <SolidColorBrush x:Key="Host.Bg" Color="#2D3238"/>
+            <SolidColorBrush x:Key="Host.Card" Color="#272C32"/>
+            <SolidColorBrush x:Key="Host.Border" Color="#4B525B"/>
+            <SolidColorBrush x:Key="Host.LineSoft" Color="#383E46"/>
+            <SolidColorBrush x:Key="Host.Text" Color="#E6E8EB"/>
+            <SolidColorBrush x:Key="Host.SubText" Color="#9AA2AE"/>
+            <SolidColorBrush x:Key="Host.Hover" Color="#323840"/>
+            <SolidColorBrush x:Key="Host.HeaderBar" Color="#232830"/>
+            <SolidColorBrush x:Key="Host.Accent" Color="#1B69A8"/>
+
+            <Style x:Key="ZwPrimaryButton" TargetType="Button">
+                <Setter Property="Height" Value="30"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" CornerRadius="2" BorderThickness="1" BorderBrush="#1668C4" Padding="12,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#1463BF" Offset="0"/>
+                                        <GradientStop Color="#1557AE" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#1768C2"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#124F9B"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ZwFlatButton" TargetType="Button">
+                <Setter Property="Height" Value="28"/>
+                <Setter Property="Background" Value="{DynamicResource Host.Bg}"/>
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource Host.Border}"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"
+                                    CornerRadius="2" Padding="8,0">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Host.Hover}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ZwCloseButton" TargetType="Button" BasedOn="{StaticResource ZwFlatButton}">
+                <Setter Property="Height" Value="30"/>
+            </Style>
+
+            <Style x:Key="PropLabel" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="8,0,6,0"/>
+            </Style>
+
+            <Style x:Key="PropTextBox" TargetType="TextBox">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="CaretBrush" Value="{DynamicResource Host.Text}"/>
+                <Setter Property="FontFamily" Value="Consolas, JetBrains Mono"/>
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="6,2"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{DynamicResource Host.HeaderBar}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,0,0,1">
+            <DockPanel Margin="10,0">
+                <TextBlock DockPanel.Dock="Left" Text="종단 검토 번들 생성 (ZIP)" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock x:Name="InfoText" DockPanel.Dock="Right" Text="수리계산 엑셀 선택 대기" Foreground="{DynamicResource Host.SubText}" FontSize="11.5" VerticalAlignment="Center" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="264"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{DynamicResource Host.Card}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="10,10,10,8">
+                            <TextBlock Text="1. 수리계산 엑셀 선택" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Host.Text}" Margin="0,0,0,5"/>
+                            <Button Style="{StaticResource ZwFlatButton}" Height="32" Content="엑셀 파일 선택…" Click="BrowseSource_Click"/>
+                            <Border BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" CornerRadius="2" Margin="0,6,0,0">
+                                <Grid MinHeight="26">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="56"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                        <TextBlock Style="{StaticResource PropLabel}" Text="시트"/>
+                                    </Border>
+                                    <TextBox x:Name="SheetName" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="수리"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock x:Name="SourceSummaryText" Text="수리계산 .xlsx 파일을 선택하면 관망 진단(PPDIAG)용 검토 번들(ZIP)을 생성합니다." FontSize="10.5" Foreground="{DynamicResource Host.SubText}" TextWrapping="Wrap" Margin="0,5,0,12"/>
+
+                            <TextBlock Text="2. 노선 진행 순서" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource Host.Text}" Margin="0,0,0,5"/>
+                            <Border BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" CornerRadius="2" Background="{DynamicResource Host.Bg}">
+                                <TextBox x:Name="StepsText" Height="64" AcceptsReturn="True" TextWrapping="NoWrap"
+                                         VerticalScrollBarVisibility="Auto" Background="Transparent" BorderThickness="0"
+                                         Foreground="{DynamicResource Host.Text}" CaretBrush="{DynamicResource Host.Text}"
+                                         FontFamily="Consolas, Malgun Gothic" FontSize="11.5" Padding="6,4"
+                                         Text="P FORWARD&#x0a;Q FORWARD"/>
+                            </Border>
+                            <TextBlock Text="한 줄에 '관로ID 방향' 형식 (예: P FORWARD)" FontSize="10.5" Foreground="{DynamicResource Host.SubText}" Margin="0,4,0,12"/>
+
+                            <Expander x:Name="AdvancedExpander" Header="고급 설정" IsExpanded="False"
+                                      Background="{DynamicResource Host.Bg}" Foreground="{DynamicResource Host.SubText}"
+                                      BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" FontSize="11.5">
+                                <StackPanel Background="{DynamicResource Host.Card}">
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="엑셀 경로"/>
+                                            </Border>
+                                            <TextBox x:Name="SourcePath" Grid.Column="1" Style="{StaticResource PropTextBox}" Text=""/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="열 매핑"/>
+                                            </Border>
+                                            <TextBox x:Name="MappingPath" Grid.Column="1" Style="{StaticResource PropTextBox}" Text=""/>
+                                            <Button Grid.Column="2" Style="{StaticResource ZwFlatButton}" Height="24" Content="…" Click="BrowseMapping_Click" Margin="2"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="측점 JSON"/>
+                                            </Border>
+                                            <TextBox x:Name="StationPath" Grid.Column="1" Style="{StaticResource PropTextBox}" Text=""/>
+                                            <Button Grid.Column="2" Style="{StaticResource ZwFlatButton}" Height="24" Content="…" Click="BrowseStation_Click" Margin="2"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="거리 단위"/>
+                                            </Border>
+                                            <TextBox x:Name="UnitBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="m"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="시점 거리"/>
+                                            </Border>
+                                            <TextBox x:Name="StartBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="0"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="표고 기준"/>
+                                            </Border>
+                                            <TextBox x:Name="DatumBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="DATUM"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1" Padding="8,5">
+                                        <StackPanel>
+                                            <CheckBox x:Name="AllowCachedBox" Content="캐시 수식 허용(검토용)" Foreground="{DynamicResource Host.Text}" FontSize="11"/>
+                                            <CheckBox x:Name="ColumnModeBox" Content="열 문자 매핑 사용(A,B,C…)" Foreground="{DynamicResource Host.Text}" FontSize="11" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1">
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="시작 행"/>
+                                            </Border>
+                                            <TextBox x:Name="FirstRowBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="2" IsEnabled="{Binding IsChecked, ElementName=ColumnModeBox}"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border>
+                                        <Grid MinHeight="26">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="68"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,1,0">
+                                                <TextBlock Style="{StaticResource PropLabel}" Text="끝 행"/>
+                                            </Border>
+                                            <TextBox x:Name="LastRowBox" Grid.Column="1" Style="{StaticResource PropTextBox}" Text="4" IsEnabled="{Binding IsChecked, ElementName=ColumnModeBox}"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Expander>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="1" Background="{DynamicResource Host.Bg}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,1,0,0" Padding="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <Button x:Name="RunButton" Grid.Column="0" Style="{StaticResource ZwPrimaryButton}" Click="Run_Click" IsDefault="True" AutomationProperties.AutomationId="PrimaryButton">
+                                <TextBlock Text="번들 ZIP 생성…"/>
+                            </Button>
+                            <Button Grid.Column="1" Style="{StaticResource ZwCloseButton}" Content="초기화" Click="Clear_Click" Margin="6,0,0,0"/>
+                            <Button Grid.Column="2" Style="{StaticResource ZwCloseButton}" Content="닫기" Click="OnClose" Margin="6,0,0,0" IsCancel="True" AutomationProperties.AutomationId="CancelButton"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <DockPanel Grid.Column="1" Background="{DynamicResource Host.Card}">
+                <Border DockPanel.Dock="Top" Background="{DynamicResource Host.HeaderBar}" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,0,0,1" Padding="10,5">
+                    <TextBlock x:Name="PreviewHintText" Text="1. [엑셀 파일 선택] → 2. 시트·노선 순서 확인 → 3. [번들 ZIP 생성] 후 관망 진단(PPDIAG)에 바로 불러오기"
+                               Foreground="{DynamicResource Host.SubText}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Border>
+
+                <Border DockPanel.Dock="Bottom" Padding="10,4" BorderBrush="{DynamicResource Host.LineSoft}" BorderThickness="0,1,0,0">
+                    <TextBlock x:Name="NoteText" TextWrapping="Wrap" Foreground="{DynamicResource Host.SubText}" FontSize="10.5"/>
+                </Border>
+
+                <DockPanel>
+                    <Border x:Name="GuidePanel" Background="#212830" Padding="24" Visibility="Visible">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="430">
+                            <TextBlock Text="종단 검토 번들 생성 사용 방법" FontSize="15" FontWeight="SemiBold" Foreground="#E6E8EB" Margin="0,0,0,14"/>
+                            <Border Background="#272C32" BorderBrush="#3E4752" BorderThickness="1" CornerRadius="2" Padding="12,9" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="1. 수리계산 엑셀(.xlsx) 파일을 고르세요" FontSize="12" FontWeight="SemiBold" Foreground="#E6E8EB"/>
+                                    <TextBlock Text="좌측 [엑셀 파일 선택] 버튼으로 수리계산 시트가 담긴 워크북을 지정합니다." FontSize="11" Foreground="#9AA2AE" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#272C32" BorderBrush="#3E4752" BorderThickness="1" CornerRadius="2" Padding="12,9" Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock Text="2. 시트 이름과 노선 진행 순서를 확인하세요" FontSize="12" FontWeight="SemiBold" Foreground="#E6E8EB"/>
+                                    <TextBlock Text="별도 열 매핑이나 측점 JSON 파일이 필요할 때만 [고급 설정]을 열어 지정합니다." FontSize="11" Foreground="#9AA2AE" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="#272C32" BorderBrush="#3E4752" BorderThickness="1" CornerRadius="2" Padding="12,9">
+                                <StackPanel>
+                                    <TextBlock Text="3. [번들 ZIP 생성]으로 검증 번들을 저장하세요" FontSize="12" FontWeight="SemiBold" Foreground="#E6E8EB"/>
+                                    <TextBlock Text="생성된 .zip 번들은 관망 진단(PPDIAG)과 측점 템플릿(PPSTATION)에서 즉시 열 수 있습니다." FontSize="11" Foreground="#9AA2AE" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <DockPanel x:Name="ResultPanel" Margin="12" Visibility="Collapsed">
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource Host.Bg}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="1" CornerRadius="2" Padding="12,10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <WrapPanel Margin="0,0,0,4">
+                                    <TextBlock x:Name="SumStatus" Margin="0,0,18,4" FontWeight="SemiBold" FontSize="12.5"/>
+                                    <TextBlock x:Name="SumVisits" Margin="0,0,18,4" Foreground="{DynamicResource Host.Text}"/>
+                                    <TextBlock x:Name="SumMissing" Margin="0,0,18,4" Foreground="{DynamicResource Host.Text}"/>
+                                    <TextBlock x:Name="SumCached" Margin="0,0,18,4" Foreground="{DynamicResource Host.Text}"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="SumOutput" TextWrapping="Wrap" Foreground="{DynamicResource Host.SubText}" FontSize="11"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBox x:Name="ReceiptText" IsReadOnly="True" FontFamily="Consolas, Malgun Gothic" FontSize="11.5"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                                 TextWrapping="NoWrap" Background="{DynamicResource Host.Bg}"
+                                 Foreground="{DynamicResource Host.Text}" BorderBrush="{DynamicResource Host.Border}" Padding="8"/>
+                    </DockPanel>
+                </DockPanel>
+            </DockPanel>
+        </Grid>
+
+        <Border Grid.Row="2" Background="{DynamicResource Host.HeaderBar}" BorderBrush="{DynamicResource Host.Border}" BorderThickness="0,1,0,0">
+            <Grid Margin="10,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock x:Name="ErrorText" Grid.Column="0" Text="수리계산 엑셀을 선택하고 [번들 ZIP 생성]을 누르세요." Foreground="{DynamicResource Host.SubText}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Grid.Column="1" Text="Enter 생성 · Esc 닫기" Foreground="{DynamicResource Host.SubText}" FontSize="11" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

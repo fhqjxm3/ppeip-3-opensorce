@@ -1,0 +1,16 @@
+US EPA Stormwater Management Model solver v5.2.4, Windows x64
+https://github.com/USEPA/Stormwater-Management-Model/releases/tag/v5.2.4
+https://github.com/USEPA/Stormwater-Management-Model/releases/download/v5.2.4/swmm-solver-5.2.4-win64.zip
+
+Official release archive SHA-256:
+3939095028f06b569605eb1f34a63958582d1fd6c1399a2f6f00d6cab4f54696
+Included files:
+0fe187282e8d90318ad029a5b5661143459d3591292995b7c5e3547953797bde  runswmm.exe
+7bac9983ec031415f04e8e6bdafc4878fd17cb7c3460d3323f41cad78f4a7a92  swmm5.dll
+
+EPA releases SWMM C source code in the public domain and provides it as is.
+No EPA endorsement is implied.
+https://github.com/USEPA/Stormwater-Management-Model/blob/v5.2.4/README.md#disclaimer
+
+Prerequisite: Microsoft Visual C++ v14 Redistributable (x64).
+https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist

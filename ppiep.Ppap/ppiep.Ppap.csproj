@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>PPAP</AssemblyName>
+    <RootNamespace>PPAP</RootNamespace>
+    <Version>1.0.9</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.9.0</FileVersion>
+    <InformationalVersion>1.0.9+F06.PPiep</InformationalVersion>
+  </PropertyGroup>
+</Project>

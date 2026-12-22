@@ -1,0 +1,38 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ppiep.Cad.ZWCAD", "ppiep.Cad.ZWCAD\ppiep.Cad.ZWCAD.csproj", "{9FC4102F-E657-4DFA-ABCE-B3EDE8817F84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ppiep.Core", "ppiep.Core\ppiep.Core.csproj", "{7782DCFD-D6C0-42C1-B651-BB22D45BC919}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ppiep.Gui", "ppiep.Gui\ppiep.Gui.csproj", "{D80D8BEE-C56D-493F-8517-6A406F07181B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ppiep.Ppap", "ppiep.Ppap\ppiep.Ppap.csproj", "{2DB71B81-01FC-4006-8A15-2B0B9932B424}"
+EndProject
+
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9FC4102F-E657-4DFA-ABCE-B3EDE8817F84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FC4102F-E657-4DFA-ABCE-B3EDE8817F84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FC4102F-E657-4DFA-ABCE-B3EDE8817F84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FC4102F-E657-4DFA-ABCE-B3EDE8817F84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7782DCFD-D6C0-42C1-B651-BB22D45BC919}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7782DCFD-D6C0-42C1-B651-BB22D45BC919}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7782DCFD-D6C0-42C1-B651-BB22D45BC919}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7782DCFD-D6C0-42C1-B651-BB22D45BC919}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D80D8BEE-C56D-493F-8517-6A406F07181B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D80D8BEE-C56D-493F-8517-6A406F07181B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D80D8BEE-C56D-493F-8517-6A406F07181B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D80D8BEE-C56D-493F-8517-6A406F07181B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DB71B81-01FC-4006-8A15-2B0B9932B424}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DB71B81-01FC-4006-8A15-2B0B9932B424}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DB71B81-01FC-4006-8A15-2B0B9932B424}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DB71B81-01FC-4006-8A15-2B0B9932B424}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
